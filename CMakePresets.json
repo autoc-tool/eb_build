@@ -1,0 +1,29 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 20,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "displayName": "Ninja + ARM GCC (S32DS)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "toolchainFile": "${sourceDir}/cmake/toolchain-arm-none-eabi-gcc.cmake",
+            "cacheVariables": {
+                "GCC_DIR": "D:/NXP/S32DS.3.6.4/S32DS/build_tools/gcc_v10.2/gcc-10.2-arm32-eabi"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "default",
+            "configurePreset": "default",
+            "targets": [
+                "main"
+            ]
+        }
+    ]
+}

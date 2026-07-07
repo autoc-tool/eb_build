@@ -1,0 +1,26 @@
+# CMake / Ninja
+/build/
+/build_test/
+/compile_commands.json
+CMakeUserPresets.json
+
+# Tresos / EB 生成代码
+/generate/
+/output/
+
+# 编译产物
+*.elf
+*.map
+*.o
+*.obj
+*.su
+*.d
+*.ipa
+
+# IDE
+.vs/
+*.code-workspace
+
+# OS
+Thumbs.db
+Desktop.ini
