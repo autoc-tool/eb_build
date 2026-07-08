@@ -24,3 +24,7 @@ CMakeUserPresets.json
 # OS
 Thumbs.db
 Desktop.ini
+
+
+# autoc
+.autoc/
