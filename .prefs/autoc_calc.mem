@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<memento version="1.0" lastmodified="May 16, 2026 7:49:42 PM">
+    <AutoCalc CHECK_CALC="false" CHECK_IMP="true" CHECK_EDIT="false"
+        CHECK_DEF="false" CHECK_REC="false">
+        <__metadata>
+            <WidgetGroupdId_1 __expanded="true"/>
+            <LABEL_DEF/>
+            <CHECK_DEF/>
+            <LABEL_CALC/>
+            <CHECK_CALC/>
+            <LABEL_IMP/>
+            <CHECK_IMP/>
+            <LABEL_REC/>
+            <CHECK_REC/>
+            <LABEL_EDIT/>
+            <CHECK_EDIT/>
+            <description __desc="Recalculate (calculated defaults) all parameters that show the calculator button in generic editor"/>
+        </__metadata>
+    </AutoCalc>
+</memento>

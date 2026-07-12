@@ -16,7 +16,7 @@ set(OUT_DIR ${CMAKE_BINARY_DIR}/out)
 
 set(INCLUDE_DIRS
     ${CMAKE_CURRENT_SOURCE_DIR}/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/generate/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/output/include
     ${BASENXP_PLUGIN}/include
     ${PLATFORM_PLUGIN}/startup/include
     ${BASENXP_PLUGIN}/header
@@ -38,8 +38,8 @@ set(ALL_SOURCES
 )
 
 set(_has_generated_code FALSE)
-if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/generate/include")
-    file(GLOB _gen_headers CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/generate/include/*.h")
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/output/include")
+    file(GLOB _gen_headers CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/output/include/*.h")
     if(_gen_headers)
         set(_has_generated_code TRUE)
     endif()
@@ -62,16 +62,16 @@ macro(eb_collect_mcal_modules plugins_dir pkg_name module_list)
 endmacro()
 
 if(_has_generated_code)
-    message(STATUS "generate/ detected: full MCAL build")
-    eb_collect_mcal_modules("${PLUGINS_DIR}" "${AR_PKG_NAME}" "${MCAL_MODULE_LIST}")
-    eb_collect_mcal_modules("${PLUGINS_DIR_ADDON}" "${AR_PKG_NAME_ADDON}" "${MCAL_MODULE_LIST_ADDON}")
+    message(STATUS "output/ detected: full MCAL build")
+    eb_collect_mcal_modules("${PLUGINS_DIR}" "${AR_PKG_NAME}" "MCAL_MODULE_LIST")
+    eb_collect_mcal_modules("${PLUGINS_DIR_ADDON}" "${AR_PKG_NAME_ADDON}" "MCAL_MODULE_LIST_ADDON")
     file(GLOB_RECURSE _project_sources CONFIGURE_DEPENDS
-        "${CMAKE_CURRENT_SOURCE_DIR}/generate/src/*.c"
-        "${CMAKE_CURRENT_SOURCE_DIR}/generate/src/*.s"
-        "${CMAKE_CURRENT_SOURCE_DIR}/generate/src/*.S")
+        "${CMAKE_CURRENT_SOURCE_DIR}/output/src/*.c"
+        "${CMAKE_CURRENT_SOURCE_DIR}/output/src/*.s"
+        "${CMAKE_CURRENT_SOURCE_DIR}/output/src/*.S")
     list(APPEND ALL_SOURCES ${_project_sources})
 else()
-    message(STATUS "generate/ not found: building main.c + Platform startup only")
+    message(STATUS "output/ not found: building main.c + Platform startup only")
 endif()
 
 if(LOAD_TO STREQUAL "ram")

@@ -34,12 +34,32 @@ if(IS_DIRECTORY "${_config_dir}")
         get_filename_component(_mod "${_xdm}" NAME_WE)
         list(APPEND _mcal_module_list_default "${_mod}")
     endforeach()
-    list(SORT _mcal_module_list_default)
 endif()
-if(NOT _mcal_module_list_default)
-    message(WARNING "未在 ${_config_dir} 下找到 .xdm 配置文件，MCAL_MODULE_LIST 将为空")
+if(NOT _config_xdm_files)
+    message(WARNING "未在 ${_config_dir} 下找到 .xdm 配置文件，MCAL_MODULE_LIST 仅包含始终需要的模块")
 endif()
-set(MCAL_MODULE_LIST "${_mcal_module_list_default}" CACHE STRING "MCAL modules used (auto-detected from config/*.xdm)")
+
+# Det 模块始终需要（开发错误追踪），无论 config/ 中是否配置
+list(APPEND _mcal_module_list_default "Det")
+list(APPEND _mcal_module_list_default "Rte")
+
+# 手动追加的额外 MCAL 模块（可用 -DEXTRA_MCAL_MODULES=Mod1;Mod2 追加，或直接在此填写）
+set(EXTRA_MCAL_MODULES "MemIf" CACHE STRING "Extra MCAL modules to append manually (semicolon-separated)")
+if(EXTRA_MCAL_MODULES)
+    list(APPEND _mcal_module_list_default ${EXTRA_MCAL_MODULES})
+endif()
+
+list(REMOVE_DUPLICATES _mcal_module_list_default)
+list(SORT _mcal_module_list_default)
+
+# 每次 configure 都从 config/*.xdm 重新推导，避免删除 xdm 后缓存里仍残留旧模块（如 Mcu、Port）
+# 如需完全手动指定模块列表，可用 -DMCAL_MODULE_LIST_OVERRIDE=Mod1;Mod2
+set(MCAL_MODULE_LIST_OVERRIDE "" CACHE STRING "Override auto-detected MCAL module list (semicolon-separated, leave empty for auto)")
+if(MCAL_MODULE_LIST_OVERRIDE)
+    set(MCAL_MODULE_LIST "${MCAL_MODULE_LIST_OVERRIDE}")
+else()
+    set(MCAL_MODULE_LIST "${_mcal_module_list_default}")
+endif()
 unset(_mcal_module_list_default)
 unset(_config_dir)
 unset(_config_xdm_files)

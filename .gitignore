@@ -28,3 +28,5 @@ Desktop.ini
 
 # autoc
 .autoc/
+
+*.bak
