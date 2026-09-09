@@ -104,7 +104,6 @@ set(C_FLAGS
     -DDISABLE_MCAL_INTERMODULE_ASR_CHECK
     ${MCU_FLAGS}
     -std=c99
-    -Os
     -ggdb3
     -mlittle-endian
     -Wall

@@ -30,3 +30,4 @@ Desktop.ini
 .autoc/
 
 *.bak
+.cache
